@@ -8,6 +8,8 @@ const D=[
 {id:'CMP-1031',t:'Broken classroom benches',c:'Education',d:'2026-11-10',p:'Medium',s:4,l:'Govt. High School',u:'Ravi Kumar',r:'12 new benches installed.'},
 {id:'CMP-1027',t:'Billing error on electricity bill',c:'Utilities',d:'2026-11-05',p:'Medium',s:3,l:'Online',u:'Kiran Das',r:'Billing department is recalculating the charges.'},
 {id:'CMP-1022',t:'Stray dog menace',c:'Public Safety',d:'2026-10-29',p:'Low',s:4,l:'Sunrise Apartments',u:'Anita Rao',r:'Animal control visited and resolved.'}];
+const STORE='voicedesk-complaints';
+try{const saved=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(saved))D.push(...saved.filter(x=>x&&x.id&&!D.some(d=>d.id===x.id)))}catch{}
 const ST=['Submitted','Reviewed','Assigned','In Progress','Resolved'],PR={Low:1,Medium:2,High:3};
 const stat=s=>s<3?'Pending':s==3?'In Progress':'Resolved';
 const bc={Pending:'warn','In Progress':'info',Resolved:'ok',High:'bad',Medium:'warn',Low:'ok'};
@@ -47,6 +49,7 @@ const R={req:v=>v.trim()?'':'This field is required.',email:v=>/^\S+@\S+\.\S+$/.
 function valid(f){let ok=true;$$('[data-r]',f).forEach(i=>{let m=R[i.dataset.r](i.value);if(i.dataset.r=='match'||i.dataset.m)m=i.value==$('#'+i.dataset.m).value?'':'Passwords do not match.';
 let e=i.parentElement.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';i.parentElement.append(e)}e.textContent=m;i.classList.toggle('bad-i',!!m);i.setAttribute('aria-invalid',!!m);if(m)ok=false});return ok}
 $$('form[data-ok]').forEach(f=>{f.noValidate=true;f.onsubmit=e=>{e.preventDefault();if(!valid(f))return toast('Please fix the highlighted fields.','bad');
+if(f.id==='complaint-form'){const next=Math.max(1048,...D.map(x=>Number((x.id||'').replace('CMP-',''))||0))+1,id='CMP-'+next;const p=$$('input[name="p"]',f).findIndex(i=>i.checked);const x={id,t:$('#t',f).value.trim(),c:$('#c',f).value,d:new Date().toISOString().slice(0,10),p:['Low','Medium','High'][Math.max(0,p)],s:0,l:$('#l',f).value.trim(),u:'You',r:'Your complaint has been submitted and is awaiting review.',description:$('#d',f).value.trim()};D.push(x);try{localStorage.setItem(STORE,JSON.stringify(D.filter(v=>!D.some(seed=>seed.id===v.id&&seed!==v))))}catch{}location.href='track.html#'+id;return}
 toast(f.dataset.ok);const go=f.dataset.go;if(go)setTimeout(()=>location.href=go=='auto'?($('#em').value.startsWith('admin')?'admin.html':'dashboard.html'):go,1000);else f.reset()};
 f.addEventListener('input',e=>e.target.dataset.r&&valid(f))});
 $$('.pw').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.t);i.type=i.type=='password'?'text':'password'});
