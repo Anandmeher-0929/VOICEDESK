@@ -20,7 +20,7 @@ const B=document.body.dataset,role=B.app;
 /* shell */
 if(role){
 const nav=role=='admin'?[['admin.html','Dashboard','▦','admin'],['manage.html','Manage Complaints','☰','manage'],['profile.html','Profile','☺','profile']]:[['dashboard.html','Dashboard','▦','dashboard'],['submit.html','Submit Complaint','＋','submit'],['complaints.html','My Complaints','☰','complaints'],['track.html','Track Complaint','◎','track'],['profile.html','Profile','☺','profile']];
-$('#side').innerHTML=`<a class="logo" href="index.html"><span class="lg">O</span>VOICEDESK <small>${role=='admin'?'ADMIN':'USER'}</small></a><nav aria-label="Main">${nav.map(n=>`<a href="${n[0]}" class="${B.page==n[3]?'on':''}"><i>${n[2]}</i>${n[1]}</a>`).join('')}</nav><a href="login.html"><i>⎋</i>Logout</a>`;
+$('#side').innerHTML=`<a class="logo" href="index.html"><span class="lg">V</span>VOICEDESK <small>${role=='admin'?'ADMIN':'USER'}</small></a><nav aria-label="Main">${nav.map(n=>`<a href="${n[0]}" class="${B.page==n[3]?'on':''}"><i>${n[2]}</i>${n[1]}</a>`).join('')}</nav><a href="login.html"><i>⎋</i>Logout</a>`;
 const N=['Complaint CMP-1048 moved to In Progress','New remark added on CMP-1047','CMP-1043 has been resolved'];
 $('#top').innerHTML=`<button class="burger" id="bg" aria-label="Toggle menu">☰</button><div class="sr"><input id="gs" placeholder="Search complaints and press Enter…" aria-label="Search"></div><div class="tr"><div class="dd"><button class="ic" id="bell" aria-label="Notifications">🔔<b>3</b></button><div class="ddm" id="bm" hidden>${N.map(n=>`<div>${n}</div>`).join('')}</div></div><a class="av" href="profile.html" aria-label="Profile">${role=='admin'?'AD':'RK'}</a></div>`;
 $('#bg').onclick=()=>$('#side').classList.toggle('open');
