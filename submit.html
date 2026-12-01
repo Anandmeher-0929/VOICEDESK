@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Submit Complaint · VOICEDESK</title><link rel=stylesheet href=css/style.css><script src=js/app.js defer></script></head><body data-app="user" data-page="submit">
+<div class=app><aside id=side class=side></aside><div class=main><header id=top class=top></header><main class=page>
+<div class=ph><h1>Submit a complaint</h1><p class=mut>Provide as much detail as possible so we can act quickly.</p></div>
+<div class=card style=max-width:760px><form data-ok="Complaint submitted! ID: CMP-1049"><div class=field><label for=t>Complaint title</label><input id=t data-r=req placeholder="e.g. Street light not working"></div>
+<div class=g2 style=gap:16px><div class=field><label for=c>Category</label><select id=c data-r=req><option value="">Select category<option>Infrastructure<option>Utilities<option>Sanitation<option>Public Safety<option>Education<option>Other</select></div><div class=field><label for=l>Location</label><input id=l data-r=req placeholder="Area, street or landmark"></div></div>
+<div class=field><label for=d>Description</label><textarea id=d rows=5 data-r=min placeholder="Describe the issue in detail…"></textarea></div>
+<div class=field><label>Priority</label><div class=chips><label><input type=radio name=p checked><span>Low</span></label><label><input type=radio name=p><span>Medium</span></label><label><input type=radio name=p><span>High</span></label></div></div>
+<div class=field><label>Attachments</label><div class=drop id=drop tabindex=0>Click to upload images or documents</div><input type=file id=file multiple hidden></div>
+<button class="btn b1">Submit complaint</button></form></div>
+</main></div></div>
+</body></html>
