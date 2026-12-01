@@ -60,7 +60,7 @@ admin(){stats([['Total Users',248,'👥','#e1eaff'],['Total Complaints',D.length
 complaints(){q.value=decodeURIComponent(location.hash.slice(1));['q','fs','so'].forEach(i=>$('#'+i).oninput=table);table();$('#tb').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v)},
 manage(){P.complaints()},
 track(){const go=()=>{const x=D.find(d=>d.id==$('#tid').value.trim().toUpperCase());$('#res').innerHTML=x?`<div class="card"><div class="row"><h2>${x.id} · ${x.t}</h2>${badge(stat(x.s))}</div><div class="kv"><div><small>Category</small>${x.c}</div><div><small>Location</small>${x.l}</div><div><small>Submitted</small>${x.d}</div><div><small>Priority</small>${badge(x.p)}</div></div><div class="tl">${ST.map((s,i)=>`<div class="${i<x.s?'d':i==x.s?'c':''}">${s}</div>`).join('')}</div><div class="rm"><b>Administrator remarks</b><br>${x.r}</div></div>`:`<div class="card empty">No complaint found for that ID. Try CMP-1048.</div>`};
-$('#ts').onclick=go;$('#tid').onkeydown=e=>e.key=='Enter'&&go();if(location.hash){$('#tid').value=location.hash.slice(1);go()}},
+$('#ts').onclick=go;$('#tid').onkeydown=e=>e.key=='Enter'&&go();$('#tid').value=decodeURIComponent(location.hash.slice(1))||'CMP-1048';go()},
 submit(){const d=$('#drop'),f=$('#file');d.onclick=()=>f.click();f.onchange=()=>d.textContent=f.files.length?'📎 '+[...f.files].map(x=>x.name).join(', '):'Click to upload images or documents'},
 index(){$$('[data-n]').forEach(e=>{const n=+e.dataset.n;let v=0;const t=setInterval(()=>{v+=Math.ceil(n/50);if(v>=n){v=n;clearInterval(t)}e.textContent=v.toLocaleString()+(e.dataset.s||'')},30)});$('#bm').onclick=()=>$('#nl').classList.toggle('open')}};
 P[B.page]?.();
